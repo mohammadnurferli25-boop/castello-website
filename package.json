@@ -1,0 +1,20 @@
+{
+  "name": "castello-website",
+  "version": "1.0.0",
+  "description": "Castello Travel & Transport multipage website",
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./assets/styles.css --minify",
+    "dev": "tailwindcss -i ./src/input.css -o ./assets/styles.css --watch",
+    "test": "node scripts/check.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "linkedom": "^0.18.15",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}

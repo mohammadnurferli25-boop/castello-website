@@ -1,0 +1,78 @@
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const {parseHTML} = require('linkedom');
+const pages = ['index.html','tentang.html','armada.html','testimoni.html','blog.html','faq.html','booking.html'];
+const script = fs.readFileSync('assets/app.js','utf8');
+function load(page, search='') {
+  const {document,window} = parseHTML(fs.readFileSync(page,'utf8'));
+  // linkedom does not implement native select.value / selectedIndex setters.
+  for (const select of document.querySelectorAll('select')) {
+    Object.defineProperty(select,'selectedIndex',{get(){return [...this.options].findIndex(o=>o.hasAttribute('selected'))},set(i){[...this.options].forEach((o,n)=>o.toggleAttribute('selected',n===i))}});
+    Object.defineProperty(select,'value',{get(){return this.options[this.selectedIndex < 0 ? 0 : this.selectedIndex]?.textContent || ''},set(v){this.selectedIndex=[...this.options].findIndex(o=>o.textContent===v)}});
+  }
+  const location = {search,href:page};
+  const storage = new Map();
+  const opened=[];
+  const context = {document,window:{open(...args){opened.push(args)}},location,Date,URLSearchParams,encodeURIComponent,localStorage:{getItem(k){return storage.get(k)},setItem(k,v){storage.set(k,v)}}};
+  vm.runInNewContext(script,context);
+  return {document,window,location,opened,click(selector){const el=document.querySelector(selector);assert(el,selector);el.dispatchEvent(new window.Event('click',{bubbles:true}))}};
+}
+for(const page of pages){
+ const app=load(page),d=app.document;
+ assert.equal(d.querySelectorAll('main .page-content').length,1,page);
+ assert.equal(d.querySelectorAll('.view').length,0);
+ assert.equal(d.querySelectorAll('#nav [aria-current="page"]').length,1);
+ assert.equal(d.querySelector('#nav [aria-current="page"]').getAttribute('href'),page);
+ assert(!/SGD|MYR/.test(d.querySelector('footer').textContent));
+ const ids=[...d.querySelectorAll('[id]')].map(e=>e.id);assert.equal(ids.length,new Set(ids).size);
+ for(const a of d.querySelectorAll('a[href]')){
+  const href=a.getAttribute('href');if(/^(https?:|mailto:|tel:|#)/.test(href))continue;
+  assert(fs.existsSync(href.split(/[?#]/)[0]),`${page}: ${href}`);
+ }
+ app.click('[data-l="id"]');assert.equal(d.documentElement.lang,'id');
+ assert.equal(d.querySelector('#footer-navigation').textContent,'Navigasi');
+ assert(d.querySelector('.footer-contact-label svg'));
+ app.click('#burger');assert.equal(d.querySelector('#burger').getAttribute('aria-expanded'),'true');
+ app.click('#burger');assert.equal(d.querySelector('#burger').getAttribute('aria-expanded'),'false');
+}
+const fleet=load('armada.html');
+assert.equal(fleet.document.querySelectorAll('#fleet .fleet-card').length,20);
+const fleetImages=[...fleet.document.querySelectorAll('#fleet .fleet-image img')];
+assert.equal(fleetImages.length,20);
+assert.equal(new Set(fleetImages.map(img=>img.getAttribute('src'))).size,20);
+for(const img of fleetImages){
+ const data=fs.readFileSync(img.getAttribute('src'));
+ assert.equal(data.toString('hex',0,8),'89504e470d0a1a0a');
+ assert.equal(data.readUInt32BE(16),350);
+ assert.equal(data.readUInt32BE(20),230);
+ assert(img.getAttribute('src').startsWith('armada_image/'));
+ assert.equal(img.getAttribute('alt'),img.closest('.fleet-card').querySelector('h3').textContent);
+}
+fleet.click('[data-cat="SUV"]');assert.equal(fleet.document.querySelectorAll('#fleet .fleet-card').length,5);
+fleet.click('[data-cat="all"]');fleet.click('[data-mode="self"]');fleet.click('[data-car="Toyota New Alphard"]');
+assert(fleet.location.href.includes('service=0'));
+const booking=load('booking.html','?car=Toyota+Innova+Reborn&service=1');
+assert.equal(booking.document.querySelector('#fcar').value,'Toyota Innova Reborn');assert.equal(booking.document.querySelector('#fs').selectedIndex,1);
+booking.click('[data-l="id"]');assert.equal(booking.document.querySelector('#fcar').value,'Toyota Innova Reborn');
+const form=booking.document.querySelector('#form');form.reportValidity=()=>true;
+form.dispatchEvent(new booking.window.Event('submit',{bubbles:true,cancelable:true}));
+assert.equal(booking.opened.length,1);assert(booking.opened[0][0].startsWith('https://wa.me/6288279131445?text='));
+assert(decodeURIComponent(booking.opened[0][0]).includes('Toyota Innova Reborn'));
+const blog=load('blog.html');blog.click('[data-blog="0"]');assert(blog.document.querySelector('#modal').classList.contains('on'));blog.click('#mc');assert(!blog.document.querySelector('#modal').classList.contains('on'));
+assert.equal(load('index.html').document.querySelectorAll('#featured .fleet-card').length,4);
+const faq=load('faq.html');
+assert.equal(faq.document.querySelectorAll('#faqs details').length,18);
+assert.equal(faq.document.querySelectorAll('#faq-topics a').length,5);
+assert(faq.document.querySelector('#faq-3').textContent.includes('10%'));
+assert(faq.document.querySelector('#faq-18').textContent.includes('24 hours'));
+faq.document.querySelector('#faq-6').setAttribute('open','');
+faq.click('[data-l="id"]');
+assert.equal(faq.document.querySelectorAll('#faqs details').length,18);
+assert(faq.document.querySelector('#faq-6').hasAttribute('open'));
+assert(faq.document.querySelector('#faq-6').textContent.includes('fotokopi/foto'));
+assert(faq.document.querySelector('#faq-18').textContent.includes('24 jam'));
+for(const link of faq.document.querySelectorAll('#faq-topics a'))assert(faq.document.querySelector(link.getAttribute('href')));
+assert.equal(faq.document.querySelector('#faq-16 a').getAttribute('href'),'booking.html');
+assert(!/\*\*|`/.test(faq.document.querySelector('#faqs').textContent));
+console.log('PASS: all seven pages initialize; navigation targets, translations, SVG icons, mobile menu, fleet filters, booking transfer, WhatsApp payload and article dialog verified.');
