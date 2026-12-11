@@ -358,3 +358,230 @@
         grid-column: auto !important;
     }
 }
+/* FIX LOGO NAVBAR - PURE WHITE */
+
+header {
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+header .logo {
+    background-color: #ffffff !important;
+}
+
+header .logo img {
+    background-color: #ffffff !important;
+    mix-blend-mode: normal !important;
+}
+/* =========================================
+   CASTELLO - MODERN ARTICLE CTA
+========================================= */
+
+.article-cta-modern {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 260px;
+    padding: 48px 55px;
+    overflow: hidden;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(213, 174, 91, 0.18), transparent 35%),
+        linear-gradient(120deg, #102b4b 0%, #183d64 100%);
+    color: #ffffff;
+    box-sizing: border-box;
+}
+
+.article-cta-modern::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    right: -90px;
+    bottom: -150px;
+    border: 1px solid rgba(220, 184, 112, 0.25);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.article-cta-content {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+}
+
+.article-cta-label {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: #dfbd78;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.article-cta-modern h2 {
+    margin: 0 0 13px;
+    color: #ffffff;
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.article-cta-modern p {
+    max-width: 600px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.article-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 13px;
+    margin-top: 25px;
+}
+
+.article-cta-booking,
+.article-cta-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 23px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.article-cta-booking {
+    background: #d7b36d;
+    color: #142f52;
+}
+
+.article-cta-booking:hover {
+    background: #ebca88;
+    transform: translateY(-2px);
+}
+
+.article-cta-whatsapp {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+}
+
+.article-cta-whatsapp:hover {
+    border-color: #d7b36d;
+    background: rgba(255, 255, 255, 0.13);
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 600px) {
+    .article-cta-modern {
+        min-height: auto;
+        padding: 32px 23px;
+        border-radius: 14px;
+    }
+
+    .article-cta-modern h2 {
+        font-size: 25px;
+    }
+
+    .article-cta-modern p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .article-cta-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .article-cta-booking,
+    .article-cta-whatsapp {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+/* =========================================
+   CASTELLO - PREMIUM BACK TO BLOG BUTTON
+========================================= */
+
+.article-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    margin-bottom: 28px;
+    padding: 11px 19px;
+
+    background: #ffffff;
+    color: #142f52;
+
+    border: 1px solid #e1e6ed;
+    border-radius: 50px;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+
+    box-shadow: 0 3px 12px rgba(20, 47, 82, 0.05);
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Arrow */
+.article-back:hover {
+    background: #142f52;
+    color: #ffffff;
+    border-color: #142f52;
+
+    transform: translateX(-3px);
+
+    box-shadow: 0 6px 18px rgba(20, 47, 82, 0.15);
+}
+
+/* Focus accessibility */
+.article-back:focus-visible {
+    outline: 3px solid rgba(215, 179, 109, 0.5);
+    outline-offset: 4px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .article-back {
+        margin-bottom: 23px;
+        padding: 10px 16px;
+        font-size: 12px;
+    }
+}
+/* HAPUS PANAH TOMBOL KEMBALI KE BLOG */
+#article-back::before,
+#article-back::after,
+.article-back::before,
+.article-back::after {
+    content: none !important;
+    display: none !important;
+}
+
+#article-back {
+    background-image: none !important;
+    padding-left: 20px !important;
+    transform: none !important;
+}
