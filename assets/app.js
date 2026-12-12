@@ -519,12 +519,98 @@ const GOLF_PACKAGE = {
 function renderGolf(){
  if(!$('#golf-package'))return;
  const copy=GOLF_PACKAGE[lang];
- $('#golf-package').innerHTML=`<article class="c golf-package-card" aria-labelledby="golf-package-title">
- <div class="golf-package-summary"><div class="tour-image"><img src="${GOLF_PACKAGE.image}" alt="${GOLF_PACKAGE.title}" width="700" height="460" loading="lazy" decoding="async"></div><span class="tag">2D1N · GOLF ESCAPE</span><h3 id="golf-package-title">${GOLF_PACKAGE.title}</h3><p class="golf-valid">${copy.valid}</p><p>${copy.intro}</p></div>
- <div class="golf-package-details"><h4>${copy.includes}</h4><ul>${copy.items.map(item=>`<li>${item}</li>`).join('')}</ul>
- <div class="golf-rates"><h4>${copy.rate}</h4><p class="golf-minimum">${copy.minimum}</p><table><caption>${copy.per}</caption><thead><tr><th scope="col">Golf</th><th scope="col">Weekday</th><th scope="col">Weekend</th></tr></thead><tbody><tr><th scope="row">18 Hole</th><td>SGD 275</td><td>SGD 295</td></tr><tr><th scope="row">9 Hole</th><td>SGD 265</td><td>SGD 285</td></tr></tbody></table></div>
- <h4>${copy.excludes}</h4><ul>${copy.excluded.map(item=>`<li>${item}</li>`).join('')}</ul>
- <a class="btn n" id="golf-whatsapp" href="${wa((lang==='id'?'Halo Castello Travel, saya ingin memesan paket ':'Hello Castello Travel, I would like to book ')+GOLF_PACKAGE.title)}" target="_blank" rel="noopener">${copy.book} →</a></div>
+
+ $('#golf-package').innerHTML=`
+ <article class="c golf-package-card" aria-labelledby="golf-package-title">
+
+   <div class="golf-package-summary">
+
+     <div class="tour-image">
+       <img
+         src="${GOLF_PACKAGE.image}"
+         alt="${GOLF_PACKAGE.title}"
+         width="700"
+         height="460"
+         loading="lazy"
+         decoding="async"
+       >
+     </div>
+
+     <span class="tag">2D1N · GOLF ESCAPE</span>
+
+     <h3 id="golf-package-title">${GOLF_PACKAGE.title}</h3>
+
+     <p class="golf-valid">${copy.valid}</p>
+
+     <p>${copy.intro}</p>
+
+     <div class="golf-includes">
+       <h4>${copy.includes}</h4>
+       <ul>
+         ${copy.items.map(item=>`<li>${item}</li>`).join('')}
+       </ul>
+     </div>
+
+   </div>
+
+   <div class="golf-package-details">
+
+     <div class="golf-rates">
+
+       <h4>${copy.rate}</h4>
+
+       <p class="golf-minimum">${copy.minimum}</p>
+
+       <table>
+         <caption>${copy.per}</caption>
+
+         <thead>
+           <tr>
+             <th scope="col">Golf</th>
+             <th scope="col">Weekday</th>
+             <th scope="col">Weekend</th>
+           </tr>
+         </thead>
+
+         <tbody>
+           <tr>
+             <th scope="row">18 Hole</th>
+             <td>SGD 275</td>
+             <td>SGD 295</td>
+           </tr>
+
+           <tr>
+             <th scope="row">9 Hole</th>
+             <td>SGD 265</td>
+             <td>SGD 285</td>
+           </tr>
+         </tbody>
+       </table>
+
+     </div>
+
+     <div class="golf-excludes">
+
+       <h4>${copy.excludes}</h4>
+
+       <ul>
+         ${copy.excluded.map(item=>`<li>${item}</li>`).join('')}
+       </ul>
+
+     </div>
+
+     <a
+       class="btn n"
+       id="golf-whatsapp"
+       href="${wa((lang==='id'?'Halo Castello Travel, saya ingin memesan paket ':'Hello Castello Travel, I would like to book ')+GOLF_PACKAGE.title)}"
+       target="_blank"
+       rel="noopener"
+     >
+       ${copy.book} →
+     </a>
+
+   </div>
+
  </article>`;
 }
 
