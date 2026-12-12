@@ -191,3 +191,76 @@ main .c:focus-within,main details:focus-within{box-shadow:0 14px 32px #102d501a;
 @media(max-width:860px){.golf-package-card{grid-template-columns:1fr;gap:24px}}
 @media(max-width:600px){.golf-package-card{padding:22px}.golf-rates{padding:14px}.golf-rates table{font-size:12px}.golf-package-details .btn{width:100%}}
 }
+
+@layer components {
+/* Preserve the full tour poster at its original proportions on every screen. */
+.tour-card .tour-image{aspect-ratio:auto}
+.tour-card .tour-image img{width:100%;height:auto;object-fit:contain}
+}
+
+
+/* =========================================
+   CASTELLO - GOLF PACKAGE INCLUDES CARD
+========================================= */
+
+.golf-includes {
+    display: block;
+    width: 100%;
+    margin: 24px 0;
+    padding: 22px 24px;
+    background: #f3f6fa;
+    border: 1px solid #dce5ef;
+    border-left: 5px solid #183b63;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.golf-includes h4 {
+    display: block;
+    margin: 0 0 16px;
+    padding: 0;
+    color: #183b63;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: 0.2px;
+}
+
+.golf-includes ul {
+    margin: 0;
+    padding-left: 20px;
+    list-style: disc;
+}
+
+.golf-includes li {
+    padding-left: 4px;
+    margin: 0 0 9px;
+    color: #34465b;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+.golf-includes li:last-child {
+    margin-bottom: 0;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .golf-includes {
+        margin: 20px 0;
+        padding: 18px 17px;
+        border-radius: 10px;
+    }
+
+    .golf-includes h4 {
+        font-size: 17px;
+        margin-bottom: 12px;
+    }
+
+    .golf-includes li {
+        font-size: 14px;
+        line-height: 1.75;
+        margin-bottom: 8px;
+    }
+}

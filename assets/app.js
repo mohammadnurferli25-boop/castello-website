@@ -466,9 +466,9 @@ function renderFaq(){
 }
 
 const TOURS = [
- {slug:'tour-batam-4d3n.html', image:'assets/tours/tour-batam-4d3n.svg', title:'PRIVATE TOUR 4D3N – BATAM', rm:600, sgd:182},
- {slug:'tour-batam-3d2n.html', image:'assets/tours/tour-batam-3d2n.svg', title:'PRIVATE TOUR 3D2N – BATAM', rm:610, sgd:185},
- {slug:'tour-batam-bintan-3d2n.html', image:'assets/tours/tour-batam-bintan-3d2n.svg', title:'PRIVATE TOUR 3D2N – BATAM & BINTAN', rm:670, sgd:203}
+ {slug:'tour-batam-4d3n.html', image:'assets/tours/private-tour-4d3n-castello-batam.jpg', title:'PRIVATE TOUR 4D3N – BATAM', rm:600, sgd:182},
+ {slug:'tour-batam-3d2n.html', image:'assets/tours/private-tour-3d2n-castello-batam.jpg', title:'PRIVATE TOUR 3D2N – BATAM', rm:610, sgd:185},
+ {slug:'tour-batam-bintan-3d2n.html', image:'assets/tours/private-tour-3d2n-castello-bintan-batam.jpg', title:'PRIVATE TOUR 3D2N – BATAM & BINTAN', rm:670, sgd:203}
 ];
 const TOUR_COSTS = [
  {id:['Tiket Feri 2-Way (PP)','rute Johor Bahru–Batam PP, termasuk estimasi seaport tax / pass pelabuhan'],en:['Round-trip ferry tickets','Johor Bahru–Batam return route, including estimated seaport tax / port pass'],rm:'130–160',sgd:'39–49'},
@@ -479,7 +479,7 @@ const TOUR_COSTS = [
 ];
 const tourBudget = tour => `±RM ${tour.rm} / SGD ${tour.sgd} ${lang==='id'?'per pax':'per person'}`;
 function renderTours(){
- if($('#tours'))$('#tours').innerHTML=TOURS.map(tour=>`<a class="c service-card tour-card" href="${tour.slug}"><div class="tour-image"><img src="${tour.image}" alt="${faqText(tour.title)}" width="700" height="460" loading="lazy" decoding="async"></div><span class="tag">PRIVATE TOUR</span><h3>${faqText(tour.title)}</h3><p class="sub">${lang==='id'?'Alokasi Anggaran':'Estimated budget'}</p><p class="price">${tourBudget(tour)}</p><span class="btn n">${t('rm')} →</span></a>`).join('');
+ if($('#tours'))$('#tours').innerHTML=TOURS.map(tour=>`<a class="c service-card tour-card" href="${tour.slug}"><div class="tour-image"><img src="${tour.image}" alt="${faqText(tour.title)}" width="1080" height="1080" loading="lazy" decoding="async"></div><span class="tag">PRIVATE TOUR</span><h3>${faqText(tour.title)}</h3><p class="sub">${lang==='id'?'Alokasi Anggaran':'Estimated budget'}</p><p class="price">${tourBudget(tour)}</p><span class="btn n">${t('rm')} →</span></a>`).join('');
  if(!$('#tour-article'))return;
  const i=Number($('#tour-article').dataset.tour),tour=TOURS[i];
  $('#article-title').textContent=tour.title;
@@ -519,12 +519,98 @@ const GOLF_PACKAGE = {
 function renderGolf(){
  if(!$('#golf-package'))return;
  const copy=GOLF_PACKAGE[lang];
- $('#golf-package').innerHTML=`<article class="c golf-package-card" aria-labelledby="golf-package-title">
- <div class="golf-package-summary"><div class="tour-image"><img src="${GOLF_PACKAGE.image}" alt="${GOLF_PACKAGE.title}" width="700" height="460" loading="lazy" decoding="async"></div><span class="tag">2D1N · GOLF ESCAPE</span><h3 id="golf-package-title">${GOLF_PACKAGE.title}</h3><p class="golf-valid">${copy.valid}</p><p>${copy.intro}</p></div>
- <div class="golf-package-details"><h4>${copy.includes}</h4><ul>${copy.items.map(item=>`<li>${item}</li>`).join('')}</ul>
- <div class="golf-rates"><h4>${copy.rate}</h4><p class="golf-minimum">${copy.minimum}</p><table><caption>${copy.per}</caption><thead><tr><th scope="col">Golf</th><th scope="col">Weekday</th><th scope="col">Weekend</th></tr></thead><tbody><tr><th scope="row">18 Hole</th><td>SGD 275</td><td>SGD 295</td></tr><tr><th scope="row">9 Hole</th><td>SGD 265</td><td>SGD 285</td></tr></tbody></table></div>
- <h4>${copy.excludes}</h4><ul>${copy.excluded.map(item=>`<li>${item}</li>`).join('')}</ul>
- <a class="btn n" id="golf-whatsapp" href="${wa((lang==='id'?'Halo Castello Travel, saya ingin memesan paket ':'Hello Castello Travel, I would like to book ')+GOLF_PACKAGE.title)}" target="_blank" rel="noopener">${copy.book} →</a></div>
+
+ $('#golf-package').innerHTML=`
+ <article class="c golf-package-card" aria-labelledby="golf-package-title">
+
+   <div class="golf-package-summary">
+
+     <div class="tour-image">
+       <img
+         src="${GOLF_PACKAGE.image}"
+         alt="${GOLF_PACKAGE.title}"
+         width="700"
+         height="460"
+         loading="lazy"
+         decoding="async"
+       >
+     </div>
+
+     <span class="tag">2D1N · GOLF ESCAPE</span>
+
+     <h3 id="golf-package-title">${GOLF_PACKAGE.title}</h3>
+
+     <p class="golf-valid">${copy.valid}</p>
+
+     <p>${copy.intro}</p>
+
+     <div class="golf-includes">
+       <h4>${copy.includes}</h4>
+       <ul>
+         ${copy.items.map(item=>`<li>${item}</li>`).join('')}
+       </ul>
+     </div>
+
+   </div>
+
+   <div class="golf-package-details">
+
+     <div class="golf-rates">
+
+       <h4>${copy.rate}</h4>
+
+       <p class="golf-minimum">${copy.minimum}</p>
+
+       <table>
+         <caption>${copy.per}</caption>
+
+         <thead>
+           <tr>
+             <th scope="col">Golf</th>
+             <th scope="col">Weekday</th>
+             <th scope="col">Weekend</th>
+           </tr>
+         </thead>
+
+         <tbody>
+           <tr>
+             <th scope="row">18 Hole</th>
+             <td>SGD 275</td>
+             <td>SGD 295</td>
+           </tr>
+
+           <tr>
+             <th scope="row">9 Hole</th>
+             <td>SGD 265</td>
+             <td>SGD 285</td>
+           </tr>
+         </tbody>
+       </table>
+
+     </div>
+
+     <div class="golf-excludes">
+
+       <h4>${copy.excludes}</h4>
+
+       <ul>
+         ${copy.excluded.map(item=>`<li>${item}</li>`).join('')}
+       </ul>
+
+     </div>
+
+     <a
+       class="btn n"
+       id="golf-whatsapp"
+       href="${wa((lang==='id'?'Halo Castello Travel, saya ingin memesan paket ':'Hello Castello Travel, I would like to book ')+GOLF_PACKAGE.title)}"
+       target="_blank"
+       rel="noopener"
+     >
+       ${copy.book} →
+     </a>
+
+   </div>
+
  </article>`;
 }
 
