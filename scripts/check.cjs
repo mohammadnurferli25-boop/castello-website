@@ -91,3 +91,39 @@ for(const link of faq.document.querySelectorAll('#faq-topics a'))assert(faq.docu
 assert.equal(faq.document.querySelector('#faq-16 a').getAttribute('href'),'booking.html');
 assert(!/\*\*|`/.test(faq.document.querySelector('#faqs').textContent));
 console.log('PASS: all seven pages initialize; navigation targets, translations, SVG icons, mobile menu, fleet filters, booking transfer, WhatsApp payload and four bilingual article pages verified.');
+
+const tours=load('armada.html');
+const tourLinks=[...tours.document.querySelectorAll('#tours a.tour-card')];
+assert.equal(tourLinks.length,3);
+for(const [i,link] of tourLinks.entries()){
+ const tour=load(link.getAttribute('href')),d=tour.document;
+ assert.equal(d.querySelector('#article-title').textContent,link.querySelector('h3').textContent);
+ assert.equal(d.querySelectorAll('.tour-costs li').length,5);
+ assert.equal(d.querySelectorAll('#article-related a').length,2);
+ assert(d.querySelector('.tour-budget').textContent.includes(['600','610','670'][i]));
+ assert(decodeURIComponent(d.querySelector('#tour-whatsapp').getAttribute('href')).includes(d.querySelector('#article-title').textContent));
+ tour.click('[data-l="id"]');
+ assert(d.querySelector('.tour-costs').textContent.includes('Hotel 3 Malam'));
+ assert(d.querySelector('.tour-costs').textContent.includes('Transportasi Darat (4 Hari)'));
+ assert.equal(d.querySelector('#article-back').getAttribute('href'),'armada.html#tours');
+ for(const a of d.querySelectorAll('#article-related a'))assert(fs.existsSync(a.getAttribute('href')));
+}
+console.log('PASS: three linked tour cards, bilingual budget details and package-specific WhatsApp links verified.');
+
+for(const page of [...pages,...tourLinks.map(a=>a.getAttribute('href')),...articleLinks.map(a=>a.getAttribute('href'))]){
+ const app=load(page),d=app.document;
+ assert(d.querySelector('#services-menu').hidden);
+ app.click('#services-toggle');
+ assert.equal(d.querySelector('#services-toggle').getAttribute('aria-expanded'),'true');
+ assert(!d.querySelector('#services-menu').hidden);
+ const links=[...d.querySelectorAll('#services-menu a')];
+ assert.equal(links.length,3);
+ for(const a of links)assert(fleet.document.querySelector('#'+a.getAttribute('href').split('#')[1]));
+ app.click('[data-l="id"]');
+ assert(d.querySelector('#services-menu').hidden);
+ assert.equal(d.querySelector('[data-i18n="nav_tours"]').textContent,'Paket Tour Batam');
+ app.click('#services-toggle');app.click('#services-menu a');
+ assert(d.querySelector('#services-menu').hidden);
+ assert.equal(d.querySelector('#burger').getAttribute('aria-expanded'),'false');
+}
+console.log('PASS: service dropdown toggles, translated labels and section links verified on all pages.');

@@ -70,6 +70,7 @@ journey_note:"Ferry pickups · Private tours · Golf trips",
 n_home:"Home",
 n_about:"About",
 n_services:"Services",
+nav_transport:"Transport", nav_tours:"Batam Tour Packages", nav_golf:"Golf Tours",
 n_test:"Testimonials",
 n_blog:"Blog",
 n_faq:"FAQ",
@@ -162,6 +163,7 @@ journey_note:"Jemputan ferry · Tur privat · Wisata golf",
 n_home:"Beranda",
 n_about:"Tentang",
 n_services:"Layanan",
+nav_transport:"Transportasi", nav_tours:"Paket Tour Batam", nav_golf:"Tour Golf",
 n_test:"Testimoni",
 n_blog:"Blog",
 n_faq:"FAQ",
@@ -463,6 +465,35 @@ function renderFaq(){
  $('#faqs').innerHTML=FAQ_GROUPS.map(g=>`<section class="mb-10 scroll-mt-28" id="${g.slug}" aria-labelledby="${g.slug}-title"><h2 class="mb-5 flex items-center gap-3 text-xl font-semibold sm:text-2xl" id="${g.slug}-title"><span class="inline-flex rounded-lg icon-badge p-3">${icon(g.icon)}</span>${faqText(g.title[lang])}</h2>${g.items.map(q=>`<details class="group" id="faq-${q.number}" ${expanded.has('faq-'+q.number)?'open':''}><summary class="flex list-none items-start gap-3 [&::-webkit-details-marker]:hidden"><span class="mt-0.5 shrink-0 text-xs font-semibold text-slate-400">${String(q.number).padStart(2,'0')}</span><span class="flex-1">${faqText(q[lang][0])}</span><svg class="mt-1 size-4 shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-answer pt-1 text-sm leading-7 text-slate-600 sm:pl-7"><p>${faqText(q[lang][1])}</p>${q.number===16?`<a class="font-semibold text-[#102d50] underline underline-offset-4" href="booking.html">${t('ft_booking')} →</a>`:''}</div></details>`).join('')}</section>`).join('');
 }
 
+const TOURS = [
+ {slug:'tour-batam-4d3n.html', image:'assets/tours/tour-batam-4d3n.svg', title:'PRIVATE TOUR 4D3N – BATAM', rm:600, sgd:182},
+ {slug:'tour-batam-3d2n.html', image:'assets/tours/tour-batam-3d2n.svg', title:'PRIVATE TOUR 3D2N – BATAM', rm:610, sgd:185},
+ {slug:'tour-batam-bintan-3d2n.html', image:'assets/tours/tour-batam-bintan-3d2n.svg', title:'PRIVATE TOUR 3D2N – BATAM & BINTAN', rm:670, sgd:203}
+];
+const TOUR_COSTS = [
+ {id:['Tiket Feri 2-Way (PP)','rute Johor Bahru–Batam PP, termasuk estimasi seaport tax / pass pelabuhan'],en:['Round-trip ferry tickets','Johor Bahru–Batam return route, including estimated seaport tax / port pass'],rm:'130–160',sgd:'39–49'},
+ {id:['Hotel 3 Malam (Twin/Triple Sharing)','hotel bintang 2+/3 area Nagoya/Lubuk Baja, harga nett kontrak B2B/grup'],en:['Hotel: 3 nights (twin/triple sharing)','2+/3-star hotel in Nagoya/Lubuk Baja, net B2B/group contract rates'],rm:'160–190',sgd:'49–58'},
+ {id:['Transportasi Darat (4 Hari)','sewa mobil/van + BBM + driver dibagi per jumlah peserta'],en:['Ground transport (4 days)','car/van rental, fuel and driver, shared among participants'],rm:'90–110',sgd:'27–33'},
+ {id:['Makan (3x Lunch + 3x Dinner)','restoran lokal/seafood set menu grup'],en:['Meals (3 lunches + 3 dinners)','local restaurants / seafood group set menus'],rm:'150–170',sgd:'46–52'},
+ {id:['Margin / Buffer / Admin','antisipasi fluktuasi kurs, peak season, atau tiket masuk opsional'],en:['Margin / buffer / admin','allowance for exchange-rate fluctuations, peak season or optional entrance tickets'],rm:'30–50',sgd:'9–15'}
+];
+const tourBudget = tour => `±RM ${tour.rm} / SGD ${tour.sgd} ${lang==='id'?'per pax':'per person'}`;
+function renderTours(){
+ if($('#tours'))$('#tours').innerHTML=TOURS.map(tour=>`<a class="c service-card tour-card" href="${tour.slug}"><div class="tour-image"><img src="${tour.image}" alt="${faqText(tour.title)}" width="700" height="460" loading="lazy" decoding="async"></div><span class="tag">PRIVATE TOUR</span><h3>${faqText(tour.title)}</h3><p class="sub">${lang==='id'?'Alokasi Anggaran':'Estimated budget'}</p><p class="price">${tourBudget(tour)}</p><span class="btn n">${t('rm')} →</span></a>`).join('');
+ if(!$('#tour-article'))return;
+ const i=Number($('#tour-article').dataset.tour),tour=TOURS[i];
+ $('#article-title').textContent=tour.title;
+ document.title=tour.title+' | Castello Travel';
+ document.querySelector('meta[name="description"]').setAttribute('content',tour.title+' — '+tourBudget(tour));
+ $('#article-back').textContent=lang==='id'?'← Kembali ke Paket Tour':'← Back to Tour Packages';
+ $('#article-body').innerHTML=`<p class="sub">${lang==='id'?'Alokasi Anggaran':'Estimated budget'}</p><p class="price tour-budget">${tourBudget(tour)}</p><ul class="tour-costs">${TOUR_COSTS.map(cost=>`<li><h2>${cost[lang][0]}</h2><p class="tour-cost-price">±RM ${cost.rm} / SGD ${cost.sgd} ${lang==='id'?'per pax':'per person'}</p><p>${cost[lang][1]}</p></li>`).join('')}</ul>`;
+ $('#article-related-title').textContent=lang==='id'?'Paket tour lainnya':'More tour packages';
+ $('#article-related').innerHTML=TOURS.map((other,n)=>n===i?'':`<a href="${other.slug}">${faqText(other.title)}</a>`).join('');
+ $('#article-cta-title').textContent=lang==='id'?'Pesan paket tour ini':'Book this tour package';
+ $('#article-cta-description').textContent=lang==='id'?'Hubungi kami untuk ketersediaan, jumlah peserta, dan penawaran sesuai tanggal perjalanan Anda.':'Contact us for availability, group size and a quotation for your travel dates.';
+ $('#tour-whatsapp').href=wa((lang==='id'?'Halo Castello Travel, saya tertarik dengan paket ':'Hello Castello Travel, I am interested in ')+tour.title+' ('+tourBudget(tour)+').');
+}
+
 function render(){
  document.documentElement.lang=lang;
  document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.getAttribute('data-i18n')));
@@ -470,7 +501,9 @@ function render(){
   b.classList.toggle('on',b.dataset.l===lang);
   b.setAttribute('aria-pressed',b.dataset.l===lang);
  });
+ $('#services-toggle')?.setAttribute('aria-label',lang==='id'?'Buka kategori layanan':'Show service categories');
  renderFleet();
+ renderTours();
  if($('#homeTest'))$('#homeTest').innerHTML=TEST.slice(0,3).map(tcard).join('');
  if($('#allTest'))$('#allTest').innerHTML=TEST.map(tcard).join('');
  if($('#blogs'))$('#blogs').innerHTML=BLOG.map((b,i)=>`<div class="c blog-card"><div class="blog-image"><img src="${BLOG_IMAGES[i]}" alt="${b[lang][0]}" width="350" height="230" loading="lazy" decoding="async"></div><h3>${b[lang][0]}</h3><p>${b[lang][1].slice(0,70)}…</p><a class="btn n" data-blog="${i}" href="${BLOG_PAGES[i]}">${t('rm')}</a></div>`).join('');
@@ -496,7 +529,7 @@ function renderArticle(){
   p.textContent=text;
   $('#article-body').appendChild(p);
  });
- $('#article-back').textContent=lang==='id'?'Kembali ke Blog':'Back to Blog';
+ $('#article-back').textContent=lang==='id'?'← Kembali ke Blog':'← Back to Blog';
  $('#article-related-title').textContent=lang==='id'?'Artikel lainnya':'More articles';
  $('#article-cta-title').textContent=lang==='id'?'Rencanakan perjalanan Anda ke Batam':'Plan your Batam trip';
 
@@ -506,7 +539,17 @@ function renderArticle(){
  $('#article-related').innerHTML=BLOG.map((b,n)=>n===i?'':`<a class="article-related-link" href="${BLOG_PAGES[n]}"><span>${b[lang][0]}</span></a>`).join('');
 }
 
+function closeServices(){
+ $('#services-menu').hidden=true;
+ $('#services-toggle').setAttribute('aria-expanded','false');
+}
 document.addEventListener('click',e=>{
+ if(!e.target.closest('.nav-services'))closeServices();
+ if(e.target.closest('#services-menu a')){
+  closeServices();
+  $('#nav').classList.remove('open');
+  $('#burger').setAttribute('aria-expanded','false');
+ }
  const b=e.target.closest('button');
  if(!b)return;
  if(b.dataset.l){
@@ -526,8 +569,18 @@ document.addEventListener('click',e=>{
   const query=new URLSearchParams({car:b.dataset.car,service:mode==='driver'||b.dataset.driver==='true'?'0':'1'});
   location.href='booking.html?'+query.toString();
  }
+ if(b.id==='services-toggle'){
+  const open=b.getAttribute('aria-expanded')!=='true';
+  b.setAttribute('aria-expanded',String(open));
+  $('#services-menu').hidden=!open;
+ }
+ if(b.id==='burger')closeServices();
  if(b.id==='mc')closeModal();
  if(b.id==='burger')$('#burger').setAttribute('aria-expanded',$('#nav').classList.toggle('open'));
+});
+
+document.addEventListener('focusin',e=>{
+ if(!e.target.closest('.nav-services'))closeServices();
 });
 
 let modalTrigger;
@@ -543,6 +596,7 @@ $('#modal').addEventListener('click',e=>{
 
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){
+  if(!$('#services-menu').hidden){closeServices();$('#services-toggle').focus();}
   closeModal();
   $('#nav').classList.remove('open');
   $('#burger').setAttribute('aria-expanded','false');
