@@ -1,0 +1,10 @@
+.git
+node_modules
+.vercel
+dist
+lighthouse-*.report.*
+audit-pages.json
+AUDIT-SEO.md
+DEPLOY-CLOUDFLARE.md
+DEPLOY-VERCEL.md
+image-report.json
