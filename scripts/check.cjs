@@ -57,7 +57,7 @@ assert.equal(booking.document.querySelector('#fcar').value,'Toyota Innova Reborn
 booking.click('[data-l="id"]');assert.equal(booking.document.querySelector('#fcar').value,'Toyota Innova Reborn');
 const form=booking.document.querySelector('#form');form.reportValidity=()=>true;
 form.dispatchEvent(new booking.window.Event('submit',{bubbles:true,cancelable:true}));
-assert.equal(booking.opened.length,1);assert(booking.opened[0][0].startsWith('https://wa.me/6288279131445?text='));
+assert.equal(booking.opened.length,1);assert(booking.opened[0][0].startsWith('https://wa.me/6588564049?text='));
 assert(decodeURIComponent(booking.opened[0][0]).includes('Toyota Innova Reborn'));
 const blog=load('blog.html');
 const articleLinks=[...blog.document.querySelectorAll('[data-blog]')];

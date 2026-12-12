@@ -1,4 +1,4 @@
-const SGD_RATE=14300,MYR_RATE=4300,WA='6288279131445';
+const SGD_RATE=14300,MYR_RATE=4300,WA='6588564049';
 // [name,cat,seats,trans,selfIDR,driverIDR] (null self = not available; null driver = on request)
 const F=[
 ["Toyota New Alphard","VIP","7 (Captain Seat)","AT",null,null],
@@ -406,8 +406,8 @@ const FAQ_GROUPS=[
     "items":[
       {
         "number":16,
-        "id":["Bagaimana cara melakukan pemesanan di Castello Travel & Transport?","Anda dapat langsung mengisi formulir pemesanan di halaman **Booking / Kontak** atau menghubungi admin kami via WhatsApp di nomor **`+62 882-7913-1445`**. Informasikan tanggal sewa, pilihan mobil/paket, jumlah peserta, serta jadwal penjemputan."],
-        "en":["How do I make a booking with Castello Travel & Transport?","Simply fill out the booking form on our **Booking / Contact** page or message our team directly on WhatsApp at **`+62 882-7913-1445`** with your travel dates, preferred vehicle or package, group size, and pick-up details."]
+        "id":["Bagaimana cara melakukan pemesanan di Castello Travel & Transport?","Anda dapat langsung mengisi formulir pemesanan di halaman **Booking / Kontak** atau menghubungi admin kami via WhatsApp di nomor **`+65 8856 4049`**. Informasikan tanggal sewa, pilihan mobil/paket, jumlah peserta, serta jadwal penjemputan."],
+        "en":["How do I make a booking with Castello Travel & Transport?","Simply fill out the booking form on our **Booking / Contact** page or message our team directly on WhatsApp at **`+65 8856 4049`** with your travel dates, preferred vehicle or package, group size, and pick-up details."]
       },
       {
         "number":17,
