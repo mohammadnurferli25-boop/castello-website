@@ -3,9 +3,12 @@
   "version": "1.0.0",
   "description": "Castello Travel & Transport multipage website",
   "scripts": {
-    "build": "tailwindcss -i ./src/input.css -o ./assets/styles.css --minify",
+    "build": "npm run build:css && node scripts/build.cjs",
     "dev": "tailwindcss -i ./src/input.css -o ./assets/styles.css --watch",
-    "test": "node scripts/check.cjs"
+    "test": "node scripts/check.cjs",
+    "build:css": "tailwindcss -i ./src/input.css -o ./assets/styles.css --minify",
+    "test:build": "node scripts/check-build.cjs",
+    "preview": "node scripts/serve.cjs"
   },
   "keywords": [],
   "author": "",
@@ -13,7 +16,9 @@
   "type": "commonjs",
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
+    "lighthouse": "^13.8.0",
     "linkedom": "^0.18.15",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5"
   },
   "private": true

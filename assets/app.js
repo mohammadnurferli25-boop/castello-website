@@ -474,7 +474,7 @@ function renderFaq(){
  const expanded=new Set([...document.querySelectorAll('#faqs details[open]')].map(el=>el.id));
  const icon=path=>`<svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
  $('#faq-topics').innerHTML=FAQ_GROUPS.map(g=>`<a class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 no-underline hover:border-yellow-400 hover:bg-yellow-50" href="#${g.slug}">${icon(g.icon)}<span>${faqText(g.title[lang])}</span></a>`).join('');
- $('#faqs').innerHTML=FAQ_GROUPS.map(g=>`<section class="mb-10 scroll-mt-28" id="${g.slug}" aria-labelledby="${g.slug}-title"><h2 class="mb-5 flex items-center gap-3 text-xl font-semibold sm:text-2xl" id="${g.slug}-title"><span class="inline-flex rounded-lg icon-badge p-3">${icon(g.icon)}</span>${faqText(g.title[lang])}</h2>${g.items.map(q=>`<details class="group" id="faq-${q.number}" ${expanded.has('faq-'+q.number)?'open':''}><summary class="flex list-none items-start gap-3 [&::-webkit-details-marker]:hidden"><span class="mt-0.5 shrink-0 text-xs font-semibold text-slate-400">${String(q.number).padStart(2,'0')}</span><span class="flex-1">${faqText(q[lang][0])}</span><svg class="mt-1 size-4 shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-answer pt-1 text-sm leading-7 text-slate-600 sm:pl-7"><p>${faqText(q[lang][1])}</p>${q.number===16?`<a class="font-semibold text-[#102d50] underline underline-offset-4" href="booking.html">${t('ft_booking')} →</a>`:''}</div></details>`).join('')}</section>`).join('');
+ $('#faqs').innerHTML=FAQ_GROUPS.map(g=>`<section class="mb-10 scroll-mt-28" id="${g.slug}" aria-labelledby="${g.slug}-title"><h2 class="mb-5 flex items-center gap-3 text-xl font-semibold sm:text-2xl" id="${g.slug}-title"><span class="inline-flex rounded-lg icon-badge p-3">${icon(g.icon)}</span>${faqText(g.title[lang])}</h2>${g.items.map(q=>`<details class="group" id="faq-${q.number}" ${expanded.has('faq-'+q.number)?'open':''}><summary class="flex list-none items-start gap-3 [&::-webkit-details-marker]:hidden"><span class="mt-0.5 shrink-0 text-xs font-semibold text-slate-600">${String(q.number).padStart(2,'0')}</span><span class="flex-1">${faqText(q[lang][0])}</span><svg class="mt-1 size-4 shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-answer pt-1 text-sm leading-7 text-slate-600 sm:pl-7"><p>${faqText(q[lang][1])}</p>${q.number===16?`<a class="font-semibold text-[#102d50] underline underline-offset-4" href="booking.html">${t('ft_booking')} →</a>`:''}</div></details>`).join('')}</section>`).join('');
 }
 
 const TOURS = [
@@ -649,7 +649,7 @@ function render(){
  renderTours();
  renderGolf();
  if($('#allTest'))$('#allTest').innerHTML=TEST.map(tcard).join('');
- if($('#blogs'))$('#blogs').innerHTML=BLOG.map((b,i)=>`<div class="c blog-card"><div class="blog-image"><img src="${BLOG_IMAGES[i]}" alt="${b[lang][0]}" width="350" height="230" loading="lazy" decoding="async"></div><h3>${b[lang][0]}</h3><p>${b[lang][1].slice(0,70)}…</p><a class="btn n" data-blog="${i}" href="${BLOG_PAGES[i]}">${t('rm')}</a></div>`).join('');
+ if($('#blogs'))$('#blogs').innerHTML=BLOG.map((b,i)=>`<div class="c blog-card"><div class="blog-image"><img src="${BLOG_IMAGES[i]}" alt="${b[lang][0]}" width="350" height="230" loading="lazy" decoding="async"></div><h2>${b[lang][0]}</h2><p>${b[lang][1].slice(0,70)}…</p><a class="btn n" data-blog="${i}" aria-label="${t('rm')}: ${faqText(b[lang][0])}" href="${BLOG_PAGES[i]}">${t('rm')}</a></div>`).join('');
  if($('#blog-article'))renderArticle();
  if($('#faqs'))renderFaq();
  if($('#fcar')){
@@ -784,7 +784,8 @@ if($('#fd'))$('#fd').min=[
 
 $('#footer-year').textContent=new Date().getFullYear();
 
-render();
+// Reuse the static HTML on first load; render again when language changes.
+if(!document.documentElement.hasAttribute('data-prerendered')||lang!=='en')render();
 
 if($('#form')){
  const query=new URLSearchParams(location.search);

@@ -65,7 +65,7 @@ assert.equal(articleLinks.length,4);
 assert.equal(new Set(articleLinks.map(a=>a.getAttribute('href'))).size,4);
 for(const link of articleLinks){
  const article=load(link.getAttribute('href')),d=article.document;
- assert.equal(d.querySelector('#article-title').textContent,link.closest('.blog-card').querySelector('h3').textContent);
+ assert.equal(d.querySelector('#article-title').textContent,link.closest('.blog-card').querySelector('h2').textContent);
  assert(d.querySelector('#article-body').textContent.length>100);
  assert.equal(d.querySelectorAll('#article-related a').length,3);
  assert.equal(d.querySelector('#article-back').getAttribute('href'),'blog.html');
