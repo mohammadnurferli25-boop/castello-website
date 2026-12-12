@@ -625,7 +625,6 @@ function render(){
  renderFleet();
  renderTours();
  renderGolf();
- if($('#homeTest'))$('#homeTest').innerHTML=TEST.slice(0,3).map(tcard).join('');
  if($('#allTest'))$('#allTest').innerHTML=TEST.map(tcard).join('');
  if($('#blogs'))$('#blogs').innerHTML=BLOG.map((b,i)=>`<div class="c blog-card"><div class="blog-image"><img src="${BLOG_IMAGES[i]}" alt="${b[lang][0]}" width="350" height="230" loading="lazy" decoding="async"></div><h3>${b[lang][0]}</h3><p>${b[lang][1].slice(0,70)}…</p><a class="btn n" data-blog="${i}" href="${BLOG_PAGES[i]}">${t('rm')}</a></div>`).join('');
  if($('#blog-article'))renderArticle();
