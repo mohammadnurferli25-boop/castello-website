@@ -173,96 +173,11 @@ main .c:focus-within,main details:focus-within{box-shadow:0 14px 32px #102d501a;
 }
 }
 
-@layer components {
-.golf-package-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;padding:32px}
-.golf-package-summary .tag{margin:24px 0 16px}
-.golf-package-summary h3{font-size:clamp(22px,3vw,30px)}
-.golf-valid{font-weight:600;color:var(--navy)}
-.golf-package-details{min-width:0}
-.golf-package-details h4{font-size:18px;font-weight:700;color:var(--navy);margin:0 0 12px}
-.golf-package-details ul{list-style:disc;padding-left:22px;margin:0 0 24px;color:var(--tx2)}
-.golf-package-details li{padding-left:4px;margin-bottom:10px}
-.golf-rates{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:20px;margin-bottom:24px}
-.golf-minimum{font-weight:700;color:var(--navy)}
-.golf-rates table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
-.golf-rates caption{text-align:left;font-size:12px;color:var(--tx2);margin-bottom:12px}
-.golf-rates th,.golf-rates td{padding:12px 6px;border-bottom:1px solid var(--bd)}
-.golf-rates th{font-weight:700;color:var(--navy)}
-@media(max-width:860px){.golf-package-card{grid-template-columns:1fr;gap:24px}}
-@media(max-width:600px){.golf-package-card{padding:22px}.golf-rates{padding:14px}.golf-rates table{font-size:12px}.golf-package-details .btn{width:100%}}
-}
 
 @layer components {
 /* Preserve the full tour poster at its original proportions on every screen. */
 .tour-card .tour-image{aspect-ratio:auto}
 .tour-card .tour-image img{width:100%;height:auto;object-fit:contain}
-}
-
-
-/* =========================================
-   CASTELLO - GOLF PACKAGE INCLUDES CARD
-========================================= */
-
-.golf-includes {
-    display: block;
-    width: 100%;
-    margin: 24px 0;
-    padding: 22px 24px;
-    background: #f3f6fa;
-    border: 1px solid #dce5ef;
-    border-left: 5px solid #183b63;
-    border-radius: 12px;
-    box-sizing: border-box;
-}
-
-.golf-includes h4 {
-    display: block;
-    margin: 0 0 16px;
-    padding: 0;
-    color: #183b63;
-    font-size: 18px;
-    font-weight: 800;
-    line-height: 1.4;
-    letter-spacing: 0.2px;
-}
-
-.golf-includes ul {
-    margin: 0;
-    padding-left: 20px;
-    list-style: disc;
-}
-
-.golf-includes li {
-    padding-left: 4px;
-    margin: 0 0 9px;
-    color: #34465b;
-    font-size: 15px;
-    font-weight: 400;
-    line-height: 1.8;
-}
-
-.golf-includes li:last-child {
-    margin-bottom: 0;
-}
-
-/* MOBILE */
-@media (max-width: 600px) {
-    .golf-includes {
-        margin: 20px 0;
-        padding: 18px 17px;
-        border-radius: 10px;
-    }
-
-    .golf-includes h4 {
-        font-size: 17px;
-        margin-bottom: 12px;
-    }
-
-    .golf-includes li {
-        font-size: 14px;
-        line-height: 1.75;
-        margin-bottom: 8px;
-    }
 }
 
 
@@ -985,4 +900,63 @@ html[lang="id"] .cta-en {
         width: 30px;
         height: 30px;
     }
+}
+
+@layer components {
+.golf-slide-frame{width:100%;aspect-ratio:1;overflow:hidden;border-radius:12px;touch-action:pan-y}
+.golf-slide-frame img{display:block;width:100%;height:auto;object-fit:contain}
+.golf-slide-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px}
+.golf-slide-controls .btn{min-width:48px;padding:10px}
+#golf-slide-status{font-weight:600;font-size:14px;color:var(--navy)}
+.fleet-more{text-align:center;margin-top:24px}
+#fleet .fleet-card[hidden],#fleet-toggle[hidden]{display:none}
+}
+
+@layer components {
+.golf-package-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 36px;padding:32px;border-radius:20px;align-items:start}
+main .golf-package-card:hover{transform:none}
+.golf-package-heading{grid-column:1/-1;border-bottom:1px solid var(--bd);padding-bottom:24px}
+.golf-package-heading .tag{margin-bottom:14px;background:#fff3d9;color:#70500c}
+.golf-package-heading h3{font-size:clamp(25px,3vw,34px);margin-bottom:12px;max-width:760px}
+.golf-package-heading p{font-size:14px;line-height:1.8;max-width:900px;margin-bottom:10px}
+.golf-package-heading p:last-child{margin-bottom:0}
+.golf-valid{color:var(--navy);font-weight:600}
+.golf-package-summary,.golf-package-details{min-width:0}
+.golf-package-details{display:flex;flex-direction:column;gap:22px}
+.golf-package-details h4{font-size:17px;font-weight:700;color:var(--navy);margin:0 0 12px}
+.golf-package-details ul{list-style:disc;margin:0;padding-left:20px;color:var(--tx2);font-size:14px;line-height:1.75}
+.golf-package-details li{padding-left:4px;margin-bottom:8px}
+.golf-package-details li:last-child{margin-bottom:0}
+.golf-rates{padding:22px;border:1px solid #ead7ac;background:#fffaf0;border-radius:14px}
+.golf-minimum{display:inline-block;margin:0 0 12px;font-size:12px;font-weight:700;color:#70500c}
+.golf-rates table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+.golf-rates caption{text-align:left;color:var(--tx2);font-size:12px;margin-bottom:12px}
+.golf-rates th,.golf-rates td{padding:12px 8px;border-bottom:1px solid #eadfc9}
+.golf-rates th{font-weight:600;color:var(--navy)}
+.golf-rates td{font-weight:700;color:var(--navy);white-space:nowrap}
+.golf-rates tbody tr:last-child>*{border-bottom:0}
+.golf-includes{margin:0;padding:0;background:transparent;border:0}
+.golf-excludes{border-top:1px solid var(--bd);padding-top:20px}
+.golf-package-details>.btn{width:100%;min-height:50px}
+.golf-slide-controls{justify-content:center;gap:20px}
+.golf-slide-controls .btn{border-radius:50%;background:#fff}
+@media(max-width:860px){.golf-package-card{grid-template-columns:1fr;gap:24px}.golf-package-summary{width:100%;max-width:560px;justify-self:center}}
+@media(max-width:600px){.golf-package-card{padding:18px;gap:22px;border-radius:16px}.golf-package-heading{padding-bottom:20px}.golf-package-heading h3{font-size:26px}.golf-rates{padding:16px}.golf-rates th,.golf-rates td{padding:10px 4px;font-size:12px}}
+}
+
+@layer components {
+@media(max-width:600px){
+ #v-home :is(h1,h2,h3,h4,h5,h6){width:100%;text-align:center;margin-inline:auto}
+ #v-home .section-head{width:100%}
+ #v-home .section-head>a{align-self:center}
+ #v-home .hero-banner{align-items:center;padding:48px 0}
+ #v-home .hero-copy{width:100%;margin-inline:auto;text-align:center}
+ #v-home .hero-copy>p{margin-inline:auto}
+ #v-home .hero-actions{justify-content:center}
+ #v-home .hero-copy>.eyebrow{text-align:center}
+ #v-home .golf-package-heading{text-align:center}
+ #v-home .golf-package-heading p{margin-inline:auto}
+ #v-home .tour-card .tag{align-self:center}
+ #v-home .services-grid .icon-badge{display:flex;width:fit-content;margin-inline:auto}
+}
 }

@@ -444,11 +444,23 @@ function card(f){
  return `<div class="c fleet-card"><figure class="fleet-image"><img src="${photo.src}" alt="${f[0]}" width="350" height="230" loading="lazy" decoding="async"></figure><div class="fleet-top"><span class="tag">${f[1]}</span></div><h3>${f[0]}</h3><p class="vehicle-spec">${f[2]} ${t('seats')} &nbsp;·&nbsp; ${f[3]}</p>${price(f)}${mode==='driver'?`<p class="sub inclusions">${t('incl')}</p>`:''}<div class="card-action"><button class="btn n" data-car="${f[0]}" data-driver="${unavailable}">${unavailable?t('w_driver'):t('book')}</button></div></div>`;
 }
 
+let fleetExpanded=false;
+const FLEET_PREVIEW=4;
+function updateFleetVisibility(){
+ const cards=[...document.querySelectorAll('#fleet .fleet-card')];
+ cards.forEach((card,i)=>card.hidden=!fleetExpanded&&i>=FLEET_PREVIEW);
+ const button=$('#fleet-toggle');
+ if(!button)return;
+ button.hidden=cards.length<=FLEET_PREVIEW;
+ button.setAttribute('aria-expanded',String(fleetExpanded));
+ button.textContent=fleetExpanded?(lang==='id'?'Tampilkan lebih sedikit':'Show less'):(lang==='id'?'Lihat lebih banyak':'View more')+` (${Math.max(0,cards.length-FLEET_PREVIEW)})`;
+}
 function renderFleet(){
  const cats=['all','City Car','MPV','SUV','VIP','Group / Bus'];
  if($('#cats'))$('#cats').innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" data-cat="${c}">${c==='all'?t('all'):c}</button>`).join('');
  if($('#modes'))$('#modes').innerHTML=[['driver','w_driver'],['self','w_self']].map(m=>`<button class="${m[0]===mode?'on':''}" data-mode="${m[0]}">${t(m[1])}</button>`).join('');
  if($('#fleet'))$('#fleet').innerHTML=F.filter(f=>cat==='all'||f[1]===cat).map(card).join('');
+ updateFleetVisibility();
  if($('#featured'))$('#featured').innerHTML=["Toyota New Alphard","Toyota Innova Zenix Q","Toyota Innova Reborn","Toyota Hiace Premio"].map(n=>card(F.find(f=>f[0]===n))).join('');
 }
 
@@ -496,7 +508,7 @@ function renderTours(){
 
 const GOLF_PACKAGE = {
  title:'2D1N EXCLUSIVE GOLF ESCAPE IN BATAM!',
- image:'assets/tours/golf-escape-batam.svg',
+ images:['assets/tours/golf-tour-castello-travel-1.jpg','assets/tours/golf-tour-castello-travel-2.jpg'],
  en:{
   valid:'Valid for all golf courses in Batam',
   intro:'Enjoy a hassle-free golf getaway with Castello Travel & Transport! Choose your favourite course in Batam — Padang Golf Sukajadi, Southlinks, Palm Springs, Tering Bay, Batam Hills or Indah Puri — in one complete package.',
@@ -516,40 +528,43 @@ const GOLF_PACKAGE = {
   book:'Pesan paket golf ini'
  }
 };
+let golfSlide=0;
+function updateGolfSlide(step){
+ golfSlide=(golfSlide+step+GOLF_PACKAGE.images.length)%GOLF_PACKAGE.images.length;
+ const img=$('#golf-slide-image');
+ if(!img)return;
+ img.src=GOLF_PACKAGE.images[golfSlide];
+ img.alt=GOLF_PACKAGE.title+' — '+(lang==='id'?'Poster':'Poster')+' '+(golfSlide+1);
+ $('#golf-slide-status').textContent=`${golfSlide+1} / ${GOLF_PACKAGE.images.length}`;
+}
 function renderGolf(){
  if(!$('#golf-package'))return;
  const copy=GOLF_PACKAGE[lang];
 
  $('#golf-package').innerHTML=`
  <article class="c golf-package-card" aria-labelledby="golf-package-title">
+   <div class="golf-package-heading">     <span class="tag">2D1N · GOLF ESCAPE</span>
 
-   <div class="golf-package-summary">
-
-     <div class="tour-image">
-       <img
-         src="${GOLF_PACKAGE.image}"
-         alt="${GOLF_PACKAGE.title}"
-         width="700"
-         height="460"
-         loading="lazy"
-         decoding="async"
-       >
-     </div>
-
-     <span class="tag">2D1N · GOLF ESCAPE</span>
-
-     <h3 id="golf-package-title">${GOLF_PACKAGE.title}</h3>
+     <h3 id="golf-package-title">2D1N Exclusive Golf Escape in Batam</h3>
 
      <p class="golf-valid">${copy.valid}</p>
 
      <p>${copy.intro}</p>
 
-     <div class="golf-includes">
-       <h4>${copy.includes}</h4>
-       <ul>
-         ${copy.items.map(item=>`<li>${item}</li>`).join('')}
-       </ul>
+
+   </div>
+
+   <div class="golf-package-summary">
+
+     <div class="golf-slider" role="region" aria-label="${lang==='id'?'Galeri paket golf':'Golf package gallery'}" aria-roledescription="carousel">
+       <div class="golf-slide-frame"><img id="golf-slide-image" src="${GOLF_PACKAGE.images[golfSlide]}" alt="${GOLF_PACKAGE.title} — Poster ${golfSlide+1}" width="1080" height="1080" loading="lazy" decoding="async"></div>
+       <div class="golf-slide-controls">
+         <button class="btn o" type="button" data-golf-step="-1" aria-controls="golf-slide-image" aria-label="${lang==='id'?'Gambar sebelumnya':'Previous image'}">←</button>
+         <span id="golf-slide-status" aria-live="polite" aria-atomic="true">${golfSlide+1} / ${GOLF_PACKAGE.images.length}</span>
+         <button class="btn o" type="button" data-golf-step="1" aria-controls="golf-slide-image" aria-label="${lang==='id'?'Gambar berikutnya':'Next image'}">→</button>
+       </div>
      </div>
+
 
    </div>
 
@@ -588,6 +603,14 @@ function renderGolf(){
        </table>
 
      </div>
+
+     <div class="golf-includes">
+       <h4>${copy.includes}</h4>
+       <ul>
+         ${copy.items.map(item=>`<li>${item}</li>`).join('')}
+       </ul>
+     </div>
+
 
      <div class="golf-excludes">
 
@@ -659,6 +682,19 @@ function renderArticle(){
  $('#article-related').innerHTML=BLOG.map((b,n)=>n===i?'':`<a class="article-related-link" href="${BLOG_PAGES[n]}"><span>${b[lang][0]}</span></a>`).join('');
 }
 
+let golfTouchStart=null;
+document.addEventListener('touchstart',e=>{
+ if(e.target.closest('.golf-slide-frame')&&e.touches.length===1)golfTouchStart={x:e.touches[0].clientX,y:e.touches[0].clientY};
+ else golfTouchStart=null;
+},{passive:true});
+document.addEventListener('touchend',e=>{
+ if(!golfTouchStart)return;
+ const touch=e.changedTouches[0],dx=touch.clientX-golfTouchStart.x,dy=touch.clientY-golfTouchStart.y;
+ if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))updateGolfSlide(dx<0?1:-1);
+ golfTouchStart=null;
+},{passive:true});
+document.addEventListener('touchcancel',()=>{golfTouchStart=null;},{passive:true});
+
 function closeServices(){
  $('#services-menu').hidden=true;
  $('#services-toggle').setAttribute('aria-expanded','false');
@@ -672,6 +708,8 @@ document.addEventListener('click',e=>{
  }
  const b=e.target.closest('button');
  if(!b)return;
+ if(b.dataset.golfStep)updateGolfSlide(Number(b.dataset.golfStep));
+ if(b.id==='fleet-toggle'){fleetExpanded=!fleetExpanded;updateFleetVisibility();}
  if(b.dataset.l){
   lang=b.dataset.l;
   try{localStorage.setItem('castello_lang',lang)}catch(x){}
@@ -679,6 +717,7 @@ document.addEventListener('click',e=>{
  }
  if(b.dataset.cat){
   cat=b.dataset.cat;
+  fleetExpanded=false;
   renderFleet();
  }
  if(b.dataset.mode){

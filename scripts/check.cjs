@@ -127,3 +127,41 @@ for(const page of [...pages,...tourLinks.map(a=>a.getAttribute('href')),...artic
  assert.equal(d.querySelector('#burger').getAttribute('aria-expanded'),'false');
 }
 console.log('PASS: service dropdown toggles, translated labels and section links verified on all pages.');
+
+const catalog=load('armada.html');
+const visibleFleet=()=>catalog.document.querySelectorAll('#fleet .fleet-card:not([hidden])').length;
+assert.equal(visibleFleet(),4);
+catalog.click('#fleet-toggle');assert.equal(visibleFleet(),20);
+assert.equal(catalog.document.querySelector('#fleet-toggle').getAttribute('aria-expanded'),'true');
+catalog.click('#fleet-toggle');assert.equal(visibleFleet(),4);
+catalog.click('[data-cat="SUV"]');assert.equal(visibleFleet(),4);
+catalog.click('#fleet-toggle');assert.equal(visibleFleet(),5);
+catalog.click('[data-l="id"]');assert.equal(visibleFleet(),5);
+assert.equal(catalog.document.querySelector('#fleet-toggle').textContent,'Tampilkan lebih sedikit');
+for(const page of ['index.html','armada.html']){
+ const app=load(page),d=app.document;
+ assert.equal(d.querySelectorAll('.golf-package-card').length,1);
+ const img=d.querySelector('#golf-slide-image');
+ assert(img.getAttribute('src').endsWith('golf-tour-castello-travel-1.jpg'));
+ app.click('[data-golf-step="1"]');
+ assert(img.getAttribute('src').endsWith('golf-tour-castello-travel-2.jpg'));
+ assert(fs.existsSync(img.getAttribute('src')));
+ app.click('[data-golf-step="1"]');
+ assert(img.getAttribute('src').endsWith('golf-tour-castello-travel-1.jpg'));
+ app.click('[data-golf-step="-1"]');
+ assert.equal(d.querySelector('#golf-slide-status').textContent,'2 / 2');
+ app.click('[data-l="id"]');
+ assert.equal(d.querySelector('#golf-slide-status').textContent,'2 / 2');
+ const start=new app.window.Event('touchstart',{bubbles:true});
+ start.touches=[{clientX:200,clientY:100}];
+ d.querySelector('.golf-slide-frame').dispatchEvent(start);
+ const end=new app.window.Event('touchend',{bubbles:true});
+ end.changedTouches=[{clientX:100,clientY:110}];
+ d.querySelector('.golf-slide-frame').dispatchEvent(end);
+ assert.equal(d.querySelector('#golf-slide-status').textContent,'1 / 2');
+ if(page==='index.html'){
+  assert.equal(d.querySelectorAll('#tours .tour-card').length,3);
+  assert.equal(d.querySelectorAll('.testimonial').length,0);
+ }
+}
+console.log('PASS: fleet expansion and category filters; golf slider controls, swipe and home package display.');
