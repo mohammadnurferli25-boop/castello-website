@@ -1,17 +1,338 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+
 <title>Must-Visit Places in Batam | Castello Travel</title>
+
 <meta name="description" content="Explore the best places to visit in Batam, Indonesia. Discover beaches, attractions, shopping destinations and culinary spots with Castello Travel & Transport.">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
 <link rel="stylesheet" href="assets/styles.css">
+
 <link rel="icon" type="image/png" sizes="200x200" href="logo/pav-icon-castello.png">
+
+<style>
+
+/* =========================================
+   CASTELLO PREMIUM ARTICLE CTA
+========================================= */
+
+.article-cta-modern {
+    position: relative;
+    width: 100%;
+    margin: 55px 0 20px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #102b4c;
+    color: #ffffff;
+    box-shadow: 0 15px 40px rgba(15, 39, 67, 0.14);
+}
+
+.article-cta-modern::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    top: -150px;
+    right: -80px;
+    border: 1px solid rgba(211, 174, 104, 0.25);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.article-cta-modern::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    bottom: -130px;
+    left: -70px;
+    border: 1px solid rgba(211, 174, 104, 0.18);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.article-cta-content {
+    position: relative;
+    z-index: 1;
+    padding: 38px;
+}
+
+.article-cta-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    color: #d9b878;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.article-cta-label::before {
+    content: "";
+    width: 25px;
+    height: 2px;
+    background: #d9b878;
+}
+
+.article-cta-content h2 {
+    max-width: 650px;
+    margin: 0 0 15px;
+    color: #ffffff;
+    font-size: clamp(25px, 4vw, 36px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.7px;
+}
+
+.article-cta-content > p {
+    max-width: 650px;
+    margin: 0 0 28px;
+    color: #d5dfeb;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* SERVICES */
+
+.article-cta-services {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 28px;
+}
+
+.article-cta-service {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 17px 14px;
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.055);
+    transition: background .25s ease, border-color .25s ease, transform .25s ease;
+}
+
+.article-cta-service:hover {
+    background: rgba(255,255,255,0.10);
+    border-color: rgba(217,184,120,0.55);
+    transform: translateY(-3px);
+}
+
+.article-cta-service-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(217,184,120,0.13);
+    color: #e4c58d;
+}
+
+.article-cta-service-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.article-cta-service h3 {
+    margin: 1px 0 6px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.article-cta-service p {
+    margin: 0;
+    color: #bdccdc;
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+/* BENEFITS */
+
+.article-cta-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-bottom: 30px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,0.13);
+}
+
+.article-cta-benefit {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #e1e8f0;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.article-cta-benefit svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: #d9b878;
+}
+
+/* CTA BOTTOM */
+
+.article-cta-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.article-cta-bottom-text {
+    max-width: 350px;
+}
+
+.article-cta-bottom-text h3 {
+    margin: 0 0 6px;
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.article-cta-bottom-text p {
+    margin: 0;
+    color: #bdccdc;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.article-cta-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 11px;
+}
+
+.article-cta-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 0 21px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    transition: all .25s ease;
+}
+
+.article-cta-booking {
+    background: #d9b878;
+    color: #142e4d !important;
+    border: 1px solid #d9b878;
+}
+
+.article-cta-booking:hover {
+    background: #f0d49e;
+    border-color: #f0d49e;
+    transform: translateY(-2px);
+}
+
+.article-cta-whatsapp {
+    background: transparent;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.35);
+}
+
+.article-cta-whatsapp:hover {
+    background: rgba(255,255,255,0.10);
+    border-color: #d9b878;
+    transform: translateY(-2px);
+}
+
+.article-cta-actions svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .article-cta-modern {
+        margin-top: 38px;
+        border-radius: 14px;
+    }
+
+    .article-cta-content {
+        padding: 27px 21px;
+    }
+
+    .article-cta-content h2 {
+        font-size: 26px;
+    }
+
+    .article-cta-content > p {
+        font-size: 13px;
+    }
+
+    .article-cta-services {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .article-cta-service {
+        padding: 14px;
+    }
+
+    .article-cta-benefits {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .article-cta-bottom {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .article-cta-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
+
+    .article-cta-actions a {
+        width: 100%;
+        min-height: 48px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .article-cta-modern *,
+    .article-cta-modern *::before,
+    .article-cta-modern *::after {
+        transition: none !important;
+    }
+}
+
+</style>
 </head>
 
 <body data-page="blog">
 
 <a class="skip" href="#main">Skip to content</a>
+
+<!-- HEADER -->
 
 <header>
 <div class="w">
@@ -21,17 +342,42 @@
 </a>
 
 <nav id="nav">
+
 <a href="index.html" data-i18n="n_home"></a>
+
 <a href="tentang.html" data-i18n="n_about"></a>
-<div class="nav-services"><a href="armada.html" data-i18n="n_services"></a><button id="services-toggle" type="button" aria-expanded="false" aria-controls="services-menu" aria-label="Show service categories"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="services-menu" class="nav-submenu" hidden>
+
+<div class="nav-services">
+
+<a href="armada.html" data-i18n="n_services"></a>
+
+<button id="services-toggle" type="button" aria-expanded="false" aria-controls="services-menu" aria-label="Show service categories">
+
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<path d="m6 9 6 6 6-6"/>
+</svg>
+
+</button>
+
+<div id="services-menu" class="nav-submenu" hidden>
+
 <a href="armada.html#transportasi" data-i18n="nav_transport">Transport</a>
+
 <a href="armada.html#paket-tour" data-i18n="nav_tours">Batam Tour Packages</a>
+
 <a href="armada.html#tour-golf" data-i18n="nav_golf">Golf Tours</a>
-</div></div>
+
+</div>
+</div>
+
 <a href="testimoni.html" data-i18n="n_test"></a>
+
 <a href="blog.html" aria-current="location" class="on" data-i18n="n_blog"></a>
+
 <a href="faq.html" data-i18n="n_faq"></a>
+
 <a href="booking.html" data-i18n="n_contact"></a>
+
 </nav>
 
 <div class="sw">
@@ -40,30 +386,40 @@
 </div>
 
 <button id="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+
 <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4 6h16M4 12h16M4 18h16"/>
 </svg>
+
 </button>
 
 </div>
 </header>
+
+<!-- MAIN -->
 
 <main id="main" tabindex="-1">
 
 <div class="page-content" id="v-article">
 
 <section class="s article-section">
+
 <div class="w article-layout">
+
+<!-- ARTICLE -->
 
 <article id="blog-article" data-article="0">
 
 <a id="article-back" class="article-back" href="blog.html">
-← Back to Blog
+Back to Blog
 </a>
 
 <div class="article-heading">
+
 <span class="tag">CASTELLO BLOG</span>
+
 <h1 id="article-title"></h1>
+
 </div>
 
 <img
@@ -78,7 +434,10 @@ decoding="async"
 
 <div id="article-body" class="article-body"></div>
 
-<!-- MODERN ARTICLE CTA -->
+<!-- =====================================
+     PREMIUM ARTICLE CTA
+===================================== -->
+
 <div class="article-cta article-cta-modern">
 
 <div class="article-cta-content">
@@ -87,16 +446,138 @@ decoding="async"
 CASTELLO TRAVEL & TRANSPORT
 </span>
 
-<h2 id="article-cta-title"></h2>
+<h2 id="article-cta-title">
+Make Your Batam Journey More Comfortable
+</h2>
 
-<p id="article-cta-description"></p>
+<p id="article-cta-description">
+Discover a more convenient way to explore Batam with our private transportation, professional drivers and personalized travel services. We are here to make your journey comfortable from arrival to departure.
+</p>
+
+<!-- SERVICES -->
+
+<div class="article-cta-services">
+
+<div class="article-cta-service">
+
+<div class="article-cta-service-icon">
+
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 17h14l1-6-2-5H6l-2 5 1 6Z"/>
+<path d="M4 11h16M7 17v2m10-2v2"/>
+<circle cx="7.5" cy="14" r="1"/>
+<circle cx="16.5" cy="14" r="1"/>
+</svg>
+
+</div>
+
+<div>
+<h3>Private Car Rental</h3>
+<p>Comfortable vehicles for personal and family journeys.</p>
+</div>
+
+</div>
+
+<div class="article-cta-service">
+
+<div class="article-cta-service-icon">
+
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z"/>
+<circle cx="12" cy="10" r="2.5"/>
+</svg>
+
+</div>
+
+<div>
+<h3>Private Batam Tours</h3>
+<p>Explore Batam attractions with a flexible private tour.</p>
+</div>
+
+</div>
+
+<div class="article-cta-service">
+
+<div class="article-cta-service-icon">
+
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="8" r="4"/>
+<path d="M5 21v-2a7 7 0 0 1 14 0v2M9 8h.01M15 8h.01"/>
+</svg>
+
+</div>
+
+<div>
+<h3>Professional Driver</h3>
+<p>Enjoy your trip with experienced local drivers.</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- BENEFITS -->
+
+<div class="article-cta-benefits">
+
+<div class="article-cta-benefit">
+
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m5 12 4 4L19 6"/>
+</svg>
+
+Flexible Travel Schedule
+
+</div>
+
+<div class="article-cta-benefit">
+
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m5 12 4 4L19 6"/>
+</svg>
+
+Comfortable Transportation
+
+</div>
+
+<div class="article-cta-benefit">
+
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m5 12 4 4L19 6"/>
+</svg>
+
+Easy Booking Assistance
+
+</div>
+
+</div>
+
+<!-- CTA BOTTOM -->
+
+<div class="article-cta-bottom">
+
+<div class="article-cta-bottom-text">
+
+<h3>Ready to Explore Batam?</h3>
+
+<p>Let us help you plan a comfortable and memorable journey.</p>
+
+</div>
 
 <div class="article-cta-actions">
 
 <a
 class="article-cta-booking"
 href="booking.html?service=4"
-data-i18n="ft_booking">
+data-i18n="ft_booking"
+>
+
+Book Your Ride
+
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14m-7-7 7 7-7 7"/>
+</svg>
+
 </a>
 
 <a
@@ -106,9 +587,17 @@ href="https://wa.me/6588564049"
 target="_blank"
 rel="noopener"
 >
-<span data-i18n="cta_whatsapp"></span>
-<span aria-hidden="true">→</span>
+
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5Z"/>
+<path d="M8.5 9.5c.5 2 2 3.5 4 4l1.2-1.2 2 .8"/>
+</svg>
+
+<span data-i18n="cta_whatsapp">WhatsApp Us</span>
+
 </a>
+
+</div>
 
 </div>
 
@@ -118,6 +607,7 @@ rel="noopener"
 </article>
 
 <!-- RELATED ARTICLES -->
+
 <aside class="article-sidebar" aria-labelledby="article-related-title">
 
 <h2 id="article-related-title"></h2>
@@ -134,6 +624,7 @@ rel="noopener"
 </main>
 
 <!-- FOOTER -->
+
 <footer class="site-footer">
 
 <div class="w">
@@ -141,9 +632,11 @@ rel="noopener"
 <div class="footer-grid grid grid-cols-2 gap-x-5 gap-y-8 md:gap-10 lg:grid-cols-[1.2fr_.65fr_.9fr_1.25fr]">
 
 <!-- FOOTER BRAND -->
+
 <div class="footer-brand">
 
 <a class="footer-logo" href="index.html" aria-label="Castello Travel & Transport">
+
 <img
 src="logo/logo-fotter-web-castello-travel.png"
 alt="Castello Travel & Transport"
@@ -152,6 +645,7 @@ height="40"
 loading="lazy"
 decoding="async"
 >
+
 </a>
 
 <p class="footer-description" data-i18n="ft_description"></p>
@@ -159,37 +653,53 @@ decoding="async"
 </div>
 
 <!-- FOOTER NAVIGATION -->
+
 <section class="footer-column" aria-labelledby="footer-navigation">
 
 <h2 id="footer-navigation" data-i18n="ft_navigation"></h2>
 
 <ul class="footer-links">
+
 <li><a href="index.html" data-i18n="n_home"></a></li>
+
 <li><a href="armada.html" data-i18n="ft_fleet"></a></li>
+
 <li><a href="testimoni.html" data-i18n="n_test"></a></li>
+
 <li><a href="blog.html" data-i18n="n_blog"></a></li>
+
 <li><a href="faq.html" data-i18n="n_faq"></a></li>
+
 <li><a href="booking.html" data-i18n="ft_booking"></a></li>
+
 </ul>
 
 </section>
 
 <!-- FOOTER SERVICES -->
+
 <section class="footer-column" aria-labelledby="footer-services">
 
 <h2 id="footer-services" data-i18n="n_services"></h2>
 
 <ul class="footer-links">
+
 <li><a href="booking.html?service=1" data-service="1" data-i18n="w_self"></a></li>
+
 <li><a href="booking.html?service=0" data-service="0" data-i18n="w_driver"></a></li>
+
 <li><a href="booking.html?service=2" data-service="2" data-i18n="sv2"></a></li>
+
 <li><a href="booking.html?service=3" data-service="3" data-i18n="sv3"></a></li>
+
 <li><a href="booking.html?service=4" data-service="4" data-i18n="tour3"></a></li>
+
 </ul>
 
 </section>
 
 <!-- FOOTER CONTACT -->
+
 <section class="footer-column footer-contact" aria-labelledby="footer-contact">
 
 <h2 id="footer-contact" data-i18n="ft_contact"></h2>
@@ -210,9 +720,11 @@ decoding="async"
 </span>
 
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Paragon+Hill+Blok+A1+No+8A+Belian+Batam+Kota" target="_blank" rel="noopener">
+
 Paragon Hill Blok A1 No. 8A,<br>
 Belian, Batam Kota,<br>
 Kepulauan Riau
+
 </a>
 
 </div>
@@ -289,11 +801,16 @@ Kepulauan Riau
 
 </div>
 
+<!-- FOOTER BOTTOM -->
+
 <div class="footer-bottom">
 
 <p>
+
 © <span id="footer-year"></span> Castello Travel & Transport.
+
 <span data-i18n="ft_rights"></span>
+
 </p>
 
 </div>
@@ -303,6 +820,7 @@ Kepulauan Riau
 </footer>
 
 <!-- FLOATING WHATSAPP -->
+
 <a id="wa" class="inline-flex items-center gap-2" data-wa href="#">
 
 <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -315,6 +833,7 @@ Kepulauan Riau
 </a>
 
 <!-- MODAL -->
+
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
 
 <div class="c">
@@ -338,6 +857,8 @@ Kepulauan Riau
 </div>
 
 </div>
+
+<!-- JAVASCRIPT -->
 
 <script src="assets/app.js" defer></script>
 
