@@ -494,6 +494,40 @@ function renderTours(){
  $('#tour-whatsapp').href=wa((lang==='id'?'Halo Castello Travel, saya tertarik dengan paket ':'Hello Castello Travel, I am interested in ')+tour.title+' ('+tourBudget(tour)+').');
 }
 
+const GOLF_PACKAGE = {
+ title:'2D1N EXCLUSIVE GOLF ESCAPE IN BATAM!',
+ image:'assets/tours/golf-escape-batam.svg',
+ en:{
+  valid:'Valid for all golf courses in Batam',
+  intro:'Enjoy a hassle-free golf getaway with Castello Travel & Transport! Choose your favourite course in Batam — Padang Golf Sukajadi, Southlinks, Palm Springs, Tering Bay, Batam Hills or Indah Puri — in one complete package.',
+  includes:'Package includes',
+  items:['2-way ferry ticket (Singapore ⇄ Batam)','2 rounds of golf (9 / 18 hole) at any golf course in Batam','1 night at Swiss-Belinn Batam, including daily breakfast — twin sharing room','Full-day private transport by Castello Travel & Transport, including dedicated driver and fuel'],
+  rate:'Special rate',minimum:'Minimum booking: 4 pax',per:'Prices in SGD per person',
+  excludes:'Package excludes',excluded:['Personal expenses and caddy tipping','Travel insurance and meals outside breakfast'],
+  book:'Book this golf package'
+ },
+ id:{
+  valid:'Berlaku untuk semua lapangan golf di Batam',
+  intro:'Nikmati liburan golf tanpa ribet bersama Castello Travel & Transport! Bebas pilih dan main di lapangan golf favorit kamu di Batam — mulai dari Padang Golf Sukajadi, Southlinks, Palm Springs, Tering Bay, Batam Hills, hingga Indah Puri dalam satu paket lengkap.',
+  includes:'Paket termasuk',
+  items:['Tiket feri pulang-pergi (Singapura ⇄ Batam)','2 ronde golf (9 / 18 hole) di lapangan golf mana pun di Batam','Menginap 1 malam di Swiss-Belinn Batam, termasuk sarapan harian — kamar twin sharing','Transportasi privat sehari penuh oleh Castello Travel & Transport, termasuk driver khusus dan BBM'],
+  rate:'Harga spesial',minimum:'Minimal pemesanan: 4 pax',per:'Harga dalam SGD per orang',
+  excludes:'Paket tidak termasuk',excluded:['Pengeluaran pribadi dan tip caddy','Asuransi perjalanan dan makan di luar sarapan'],
+  book:'Pesan paket golf ini'
+ }
+};
+function renderGolf(){
+ if(!$('#golf-package'))return;
+ const copy=GOLF_PACKAGE[lang];
+ $('#golf-package').innerHTML=`<article class="c golf-package-card" aria-labelledby="golf-package-title">
+ <div class="golf-package-summary"><div class="tour-image"><img src="${GOLF_PACKAGE.image}" alt="${GOLF_PACKAGE.title}" width="700" height="460" loading="lazy" decoding="async"></div><span class="tag">2D1N · GOLF ESCAPE</span><h3 id="golf-package-title">${GOLF_PACKAGE.title}</h3><p class="golf-valid">${copy.valid}</p><p>${copy.intro}</p></div>
+ <div class="golf-package-details"><h4>${copy.includes}</h4><ul>${copy.items.map(item=>`<li>${item}</li>`).join('')}</ul>
+ <div class="golf-rates"><h4>${copy.rate}</h4><p class="golf-minimum">${copy.minimum}</p><table><caption>${copy.per}</caption><thead><tr><th scope="col">Golf</th><th scope="col">Weekday</th><th scope="col">Weekend</th></tr></thead><tbody><tr><th scope="row">18 Hole</th><td>SGD 275</td><td>SGD 295</td></tr><tr><th scope="row">9 Hole</th><td>SGD 265</td><td>SGD 285</td></tr></tbody></table></div>
+ <h4>${copy.excludes}</h4><ul>${copy.excluded.map(item=>`<li>${item}</li>`).join('')}</ul>
+ <a class="btn n" id="golf-whatsapp" href="${wa((lang==='id'?'Halo Castello Travel, saya ingin memesan paket ':'Hello Castello Travel, I would like to book ')+GOLF_PACKAGE.title)}" target="_blank" rel="noopener">${copy.book} →</a></div>
+ </article>`;
+}
+
 function render(){
  document.documentElement.lang=lang;
  document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.getAttribute('data-i18n')));
@@ -504,6 +538,7 @@ function render(){
  $('#services-toggle')?.setAttribute('aria-label',lang==='id'?'Buka kategori layanan':'Show service categories');
  renderFleet();
  renderTours();
+ renderGolf();
  if($('#homeTest'))$('#homeTest').innerHTML=TEST.slice(0,3).map(tcard).join('');
  if($('#allTest'))$('#allTest').innerHTML=TEST.map(tcard).join('');
  if($('#blogs'))$('#blogs').innerHTML=BLOG.map((b,i)=>`<div class="c blog-card"><div class="blog-image"><img src="${BLOG_IMAGES[i]}" alt="${b[lang][0]}" width="350" height="230" loading="lazy" decoding="async"></div><h3>${b[lang][0]}</h3><p>${b[lang][1].slice(0,70)}…</p><a class="btn n" data-blog="${i}" href="${BLOG_PAGES[i]}">${t('rm')}</a></div>`).join('');
