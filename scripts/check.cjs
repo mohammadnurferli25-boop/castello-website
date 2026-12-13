@@ -94,21 +94,24 @@ console.log('PASS: all seven pages initialize; navigation targets, translations,
 
 const tours=load('armada.html');
 const tourLinks=[...tours.document.querySelectorAll('#tours a.tour-card')];
-assert.equal(tourLinks.length,3);
+assert.equal(tourLinks.length,4);
 for(const [i,link] of tourLinks.entries()){
  const tour=load(link.getAttribute('href')),d=tour.document;
  assert.equal(d.querySelector('#article-title').textContent,link.querySelector('h3').textContent);
- assert.equal(d.querySelectorAll('.tour-costs li').length,5);
- assert.equal(d.querySelectorAll('#article-related a').length,2);
- assert(d.querySelector('.tour-budget').textContent.includes(['600','610','670'][i]));
+ assert.equal(d.querySelectorAll('.tour-destinations li').length,i===3?5:6);
+ assert(fs.existsSync(d.querySelector('.tour-poster img').getAttribute('src')));
+ assert(!d.querySelector('#article-body').textContent.includes('RM'));
+ assert.equal(d.querySelectorAll('#article-related a').length,3);
+ assert(d.querySelector('.tour-budget').textContent.includes(['175','225','255','255'][i]));
  assert(decodeURIComponent(d.querySelector('#tour-whatsapp').getAttribute('href')).includes(d.querySelector('#article-title').textContent));
  tour.click('[data-l="id"]');
- assert(d.querySelector('.tour-costs').textContent.includes('Hotel 3 Malam'));
- assert(d.querySelector('.tour-costs').textContent.includes('Transportasi Darat (4 Hari)'));
+ assert(d.querySelector('.tour-duration').textContent.includes(['2 hari 1 malam','3 hari 2 malam','4 hari 3 malam','4 hari 3 malam'][i]));
+ assert.equal(d.querySelector('.tour-budget').textContent,'SGD '+[175,225,255,255][i]+' /pax');
+ assert(decodeURIComponent(d.querySelector('#tour-whatsapp').getAttribute('href')).includes('SGD '+[175,225,255,255][i]));
  assert.equal(d.querySelector('#article-back').getAttribute('href'),'armada.html#tours');
  for(const a of d.querySelectorAll('#article-related a'))assert(fs.existsSync(a.getAttribute('href')));
 }
-console.log('PASS: three linked tour cards, bilingual budget details and package-specific WhatsApp links verified.');
+console.log('PASS: four tour posters, confirmed SGD starting prices, durations, destinations and bilingual booking links verified.');
 
 for(const page of [...pages,...tourLinks.map(a=>a.getAttribute('href')),...articleLinks.map(a=>a.getAttribute('href'))]){
  const app=load(page),d=app.document;
@@ -160,7 +163,7 @@ for(const page of ['index.html','armada.html']){
  d.querySelector('.golf-slide-frame').dispatchEvent(end);
  assert.equal(d.querySelector('#golf-slide-status').textContent,'1 / 2');
  if(page==='index.html'){
-  assert.equal(d.querySelectorAll('#tours .tour-card').length,3);
+  assert.equal(d.querySelectorAll('#tours .tour-card').length,4);
   assert.equal(d.querySelectorAll('.testimonial').length,0);
  }
 }

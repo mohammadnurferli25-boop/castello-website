@@ -34,7 +34,7 @@ async function main(){
  fs.rmSync('dist',{recursive:true,force:true}); fs.mkdirSync('dist/assets',{recursive:true});
  const map = new Map(), sizes = [];
  const walk = dir => fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(`${dir}/${e.name}`):[`${dir}/${e.name}`]);
- for(const file of ['assets','logo','armada_image'].flatMap(walk).filter(f=>/\.(png|jpg)$/i.test(f))){
+ for(const file of ['assets','logo','armada_image'].flatMap(walk).filter(f=>/\.(png|jpg|webp)$/i.test(f))){
   const poster=file.includes('/tours/');
   const buffer=await sharp(file).rotate().resize({width:poster?1600:file.includes('herro')?1920:800,withoutEnlargement:true}).webp({quality:poster?90:84,effort:6}).toBuffer();
   const hash=crypto.createHash('sha256').update(buffer).digest('hex').slice(0,10);
@@ -57,12 +57,13 @@ async function main(){
   const meta=(name,content,property=false)=>{const el=document.createElement('meta');el.setAttribute(property?'property':'name',name);el.setAttribute('content',content);document.head.appendChild(el);};
   const desc=descriptions[page]||document.querySelector('meta[name="description"]').content;
   document.querySelector('meta[name="description"]').setAttribute('content',desc);
+  const shareImage=map.get(document.querySelector('.tour-poster img')?.getAttribute('src')||'assets/herro-banner-1.png');
   const url=base+route(page), canonical=document.createElement('link');canonical.rel='canonical';canonical.href=url;document.head.appendChild(canonical);
   meta('robots','index, follow, max-image-preview:large');
   meta('og:type',page.startsWith('blog-')?'article':'website',true);meta('og:site_name','Castello Travel & Transport',true);
   meta('og:title',document.title,true);meta('og:description',desc,true);meta('og:url',url,true);
-  meta('og:image',base+'/'+map.get('assets/herro-banner-1.png'),true);meta('og:locale','en_US',true);
-  meta('twitter:card','summary_large_image');meta('twitter:title',document.title);meta('twitter:description',desc);meta('twitter:image',base+'/'+map.get('assets/herro-banner-1.png'));
+  meta('og:image',base+'/'+shareImage,true);meta('og:locale','en_US',true);
+  meta('twitter:card','summary_large_image');meta('twitter:title',document.title);meta('twitter:description',desc);meta('twitter:image',base+'/'+shareImage);
   const schema=document.createElement('script');schema.type='application/ld+json';
   schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'TravelAgency','@id':base+'/#business',name:'Castello Travel & Transport',url:base+'/',telephone:'+6588564049',email:'Travelcastello@gmail.com',logo:base+'/'+map.get('logo/logo-navbar-web-castello-travel.png'),areaServed:{'@type':'Place',name:'Batam, Indonesia'}});
   document.head.appendChild(schema);
@@ -78,7 +79,7 @@ async function main(){
  fs.writeFileSync(`dist/${legacy}`,normalizeLinks(fs.readFileSync(legacy,'utf8')).replace('</head>','<meta name="robots" content="noindex"></head>'));
  fs.writeFileSync('dist/robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`);
  fs.writeFileSync('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(f=>`  <url><loc>${base}${route(f)}</loc></url>`).join('\n')}\n</urlset>\n`);
- fs.writeFileSync('dist/_redirects',`https://www.${origin.hostname}/* ${base}/:splat 301\n/index / 301\n`);
+ fs.writeFileSync('dist/_redirects',`https://www.${origin.hostname}/* ${base}/:splat 301\n/index / 301\n/tour-batam-bintan-3d2n /tour-bintan-4d3n 301\n/tour-batam-bintan-3d2n.html /tour-bintan-4d3n 301\n`);
  fs.writeFileSync('dist/_headers','/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n');
  fs.writeFileSync('image-report.json',JSON.stringify(sizes,null,2)+'\n');
  console.log(`Built ${pages.length} prerendered pages for ${base}. Images: ${sizes.reduce((n,s)=>n+s.before,0)} → ${sizes.reduce((n,s)=>n+s.after,0)} bytes.`);

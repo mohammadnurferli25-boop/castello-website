@@ -962,3 +962,8 @@ main .golf-package-card:hover{transform:none}
 }
 
 @layer components { .blog-card h2, #form h2 {font-size:19px;letter-spacing:-.02em;margin-bottom:16px} }
+
+@layer components {
+.tour-poster{margin:24px 0 32px}.tour-poster img{display:block;width:100%;height:auto;border-radius:12px}.tour-poster figcaption{margin-top:10px;font-size:13px;color:var(--tx2)}
+.tour-destinations{padding-left:24px;margin-bottom:28px}.tour-destinations li{margin-bottom:10px}.tour-duration{font-weight:600;color:var(--navy)}
+}

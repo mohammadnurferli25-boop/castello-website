@@ -20,3 +20,13 @@ Perintah deploy akun sendiri: `npx vercel@latest deploy --prod`. Jika CLI memint
 - Domain castellotravel.com sudah dipasang dan diverifikasi; domain utama tanpa redirect, www.castellotravel.com redirect 308 ke castellotravel.com. URL Vercel tetap noindex, domain bisnis boleh diindeks.
 - DNS Rumahweb saat pemeriksaan: A @ = 216.198.79.1; CNAME www = a5dfc1bfce0b2b1a.vercel-dns-017.com. Vercel melaporkan misconfigured=false.
 - Redirect dashboard yang sebelumnya dari apex ke www telah dihapus untuk menyelaraskan canonical dan redirect aplikasi. Resolver tertentu masih dapat menyimpan hasil DNS lama setelah pemasangan domain baru.
+
+## Revisi tour — 13 Desember 2026
+
+Deployment: dpl_9JzLVkFPQtsVAk4HuB3cB7voZYbm (production castellotravel.com).
+
+Empat poster pengguna dipasang: Batam 2D1N mulai SGD 175/orang, Batam 3D2N mulai SGD 225/orang, Batam 4D3N mulai SGD 255/orang, Bintan 4D3N mulai SGD 255/orang. Durasi Bintan dikonfirmasi pemilik. Tulisan BATAM pada poster Bintan asli tidak diedit; judul dan deskripsi halaman menggunakan Bintan 4D3N.
+
+Rincian biaya lama dalam RM dan asumsi hotel/makan/ferry dihapus dari paket private tour; deskripsi kini mengikuti durasi, destinasi poster dan harga mulai. Kartu, detail, metadata dan WhatsApp memakai data paket yang sama. URL lama /tour-batam-bintan-3d2n (termasuk .html) dialihkan permanen ke /tour-bintan-4d3n. Sitemap sekarang berisi 15 halaman.
+
+Validasi: npm test, npm run build, npm run test:build; Chrome mobile/desktop untuk empat paket (gambar, harga, bahasa, WhatsApp, overflow). Poster sumber tetap tersedia di direktori Pictures milik pengguna; aset deploy dikompres saat build.
